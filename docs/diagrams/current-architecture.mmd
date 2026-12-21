@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph K["Kubernetes — project2 namespace"]
+    I["invoice-service<br/>process-crash"]
+    O["order-service<br/>hang"]
+    S["shipping-service<br/>dependency timeout"]
+    P["payment-service<br/>intermittent"]
+  end
+  subgraph A["Analysis pipeline"]
+    L["Collect current logs<br/>and previous logs"]
+    R["RCA engine<br/>signature + severity"]
+    KS["Kubernetes status<br/>phase / ready / restarts"]
+    D["Recovery engine<br/>policy decision"]
+  end
+  subgraph OUT["Evidence outputs"]
+    RJ["latest_rca_report.json"]
+    PJ["latest_recovery_plan.json"]
+  end
+  K --> L
+  K --> KS
+  L --> R
+  R --> RJ
+  R --> D
+  KS --> D
+  D --> PJ
+  D -. "DRY_RUN: no cluster mutation" .-> SAFE["No custom restart executed"]

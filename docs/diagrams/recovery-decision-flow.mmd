@@ -1,0 +1,14 @@
+flowchart TD
+  A["RCA finding"] --> B{"Evidence retrieval successful?"}
+  B -- "No" --> X["LOG_RETRIEVAL_FAILED<br/>Manual investigation"]
+  B -- "Yes" --> C{"Known signature?"}
+  C -- "No" --> Y["NO_KNOWN_ERROR<br/>Not proof of health"]
+  C -- "Yes" --> D{"Signature"}
+  D -- "PROCESS_CRASH" --> E["Inspect restart baseline,<br/>last termination, readiness"]
+  E --> F{"New restart correlated<br/>and pod healthy?"}
+  F -- "Yes" --> G["KUBERNETES_RECOVERED"]
+  F -- "No" --> H["Manual review / escalate"]
+  D -- "DEPENDENCY_TIMEOUT" --> I["DO_NOT_RESTART<br/>Investigate dependency"]
+  D -- "SIMULATED_HANG" --> J["Validate responsiveness"]
+  D -- "INTERMITTENT_ERROR" --> K["Monitor and gather evidence"]
+  D -- "SIMULATED_CRASH" --> L["Manual review"]

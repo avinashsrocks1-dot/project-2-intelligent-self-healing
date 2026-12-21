@@ -1,0 +1,46 @@
+flowchart TB
+  subgraph APP["Application and platform"]
+    W["Workloads"]
+    K["Kubernetes API"]
+    LOG["Logs + Events"]
+    MET["Metrics"]
+    TRACE["Traces"]
+  end
+  subgraph DETECT["Detection and diagnosis"]
+    ING["Evidence collector"]
+    CORR["Incident correlation"]
+    RCA["RCA classifier<br/>evidence + confidence"]
+  end
+  subgraph POLICY["Safety and control"]
+    POL["Policy engine"]
+    BASE["Restart baseline + cooldown"]
+    APPROVE{"Approval required?"}
+    HUMAN["Operator approval"]
+  end
+  subgraph ACTION["Recovery"]
+    EXEC["Least-privilege executor"]
+    VERIFY["Post-action verification"]
+    ESC["Escalation / rollback"]
+  end
+  AUDIT["Durable incident + audit store"]
+  DASH["Dashboard / notifications"]
+  W --> K
+  K --> LOG
+  W --> MET
+  W --> TRACE
+  LOG --> ING
+  MET --> ING
+  TRACE --> ING
+  K --> ING
+  ING --> CORR --> RCA --> POL
+  BASE --> POL
+  POL --> APPROVE
+  APPROVE -- "Yes" --> HUMAN --> EXEC
+  APPROVE -- "No / approved policy" --> EXEC
+  EXEC --> K
+  EXEC --> VERIFY
+  VERIFY -- "Healthy" --> AUDIT
+  VERIFY -- "Unhealthy" --> ESC --> AUDIT
+  RCA --> AUDIT
+  POL --> AUDIT
+  AUDIT --> DASH

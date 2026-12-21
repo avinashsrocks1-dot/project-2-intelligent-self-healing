@@ -1,0 +1,11 @@
+flowchart LR
+  OP["Operator / learner"] --> LAB["Local WSL2 + kind lab"]
+  LAB --> K8S["Kubernetes cluster"]
+  K8S --> NS["Namespace: project2"]
+  NS --> SVC["Four simulated Flask services"]
+  SVC --> LOG["Container logs"]
+  LOG --> RCA["RCA engine"]
+  K8S --> STATE["Pod and container state"]
+  RCA --> DEC["Recovery decision engine"]
+  STATE --> DEC
+  DEC --> REPORT["JSON recovery plan"]
