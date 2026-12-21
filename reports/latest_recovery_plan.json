@@ -1,0 +1,48 @@
+{
+    "timestamp": "2026-12-21T07:51:47.415645+00:00",
+    "mode": "DRY_RUN",
+    "namespace": "project2",
+    "services": [
+        {
+            "service": "invoice-service",
+            "signature": "PROCESS_CRASH",
+            "decision": "KUBERNETES_RECOVERED",
+            "restart_allowed": false,
+            "reason": "Kubernetes restarted the container and the pod is now Running and Ready. No duplicate recovery required.",
+            "kubernetes": {
+                "status_available": true,
+                "pod_count": 1,
+                "restart_count": 1,
+                "ready": true,
+                "phase": "Running",
+                "last_termination": [
+                    {
+                        "last_termination_reason": "Error",
+                        "exit_code": 1,
+                        "finished_at": "2026-12-21T06:58:48Z"
+                    }
+                ]
+            }
+        },
+        {
+            "service": "order-service",
+            "signature": "SIMULATED_HANG",
+            "decision": "VALIDATE_RESPONSIVENESS",
+            "restart_allowed": false,
+            "reason": "Confirm application unresponsiveness before recovery."
+        },
+        {
+            "service": "shipping-service",
+            "signature": "DEPENDENCY_TIMEOUT",
+            "decision": "DO_NOT_RESTART",
+            "restart_allowed": false,
+            "reason": "Investigate the external dependency first."
+        },
+        {
+            "service": "payment-service",
+            "decision": "NO_KNOWN_ERROR",
+            "restart_allowed": false,
+            "reason": "No configured error signature detected. This does not confirm service health."
+        }
+    ]
+}

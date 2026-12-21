@@ -1,0 +1,51 @@
+{
+    "timestamp": "2026-12-21T07:50:39.682975+00:00",
+    "namespace": "project2",
+    "monitoring_window": "30 minutes",
+    "services": [
+        {
+            "service": "invoice-service",
+            "status": "ISSUE_DETECTED",
+            "findings": [
+                {
+                    "signature": "PROCESS_CRASH",
+                    "count": 1,
+                    "category": "Container process termination",
+                    "severity": "CRITICAL",
+                    "recommended_action": "Check Kubernetes restart count and previous container logs. Avoid duplicate recovery if Kubernetes has already restarted the container."
+                }
+            ]
+        },
+        {
+            "service": "order-service",
+            "status": "ISSUE_DETECTED",
+            "findings": [
+                {
+                    "signature": "SIMULATED_HANG",
+                    "count": 1,
+                    "category": "Application hang",
+                    "severity": "HIGH",
+                    "recommended_action": "Check request latency and application responsiveness."
+                }
+            ]
+        },
+        {
+            "service": "shipping-service",
+            "status": "ISSUE_DETECTED",
+            "findings": [
+                {
+                    "signature": "DEPENDENCY_TIMEOUT",
+                    "count": 1,
+                    "category": "Dependency failure",
+                    "severity": "MEDIUM",
+                    "recommended_action": "Check external dependency; do not blindly restart the pod."
+                }
+            ]
+        },
+        {
+            "service": "payment-service",
+            "status": "NO_KNOWN_ERROR",
+            "findings": []
+        }
+    ]
+}
