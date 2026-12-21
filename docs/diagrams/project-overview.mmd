@@ -1,0 +1,25 @@
+flowchart TD
+    A["☸️ KUBERNETES WORKLOADS<br/>Invoice · Order · Shipping · Payment"]
+    B["📄 LOG COLLECTION<br/>Current + previous container logs"]
+    C["🔎 ROOT CAUSE ANALYSIS<br/>Match known error signatures"]
+    D["🧠 RECOVERY DECISION<br/>Assess issue + Kubernetes status"]
+    E["🛡️ SAFE DRY-RUN PLAN<br/>Recommend action; do not change cluster"]
+    F["🗂️ REPORTS<br/>RCA JSON + Recovery Plan JSON"]
+    G["📊 OPERATIONS DASHBOARD<br/>Planned enhancement"]
+
+    A --> B --> C --> D --> E --> F
+    F -. "Future phase" .-> G
+
+    classDef workload fill:#173B62,color:#ffffff,stroke:#173B62,stroke-width:2px
+    classDef logs fill:#245B78,color:#ffffff,stroke:#245B78,stroke-width:2px
+    classDef rca fill:#286653,color:#ffffff,stroke:#286653,stroke-width:2px
+    classDef decision fill:#79552B,color:#ffffff,stroke:#79552B,stroke-width:2px
+    classDef report fill:#525B70,color:#ffffff,stroke:#525B70,stroke-width:2px
+    classDef future fill:#6B4E78,color:#ffffff,stroke:#6B4E78,stroke-width:2px
+
+    class A workload
+    class B logs
+    class C rca
+    class D decision
+    class E,F report
+    class G future
